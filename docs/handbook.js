@@ -21,7 +21,9 @@ function find() {
     const score = normalize(title).includes(q) ? 3 : normalize(group).includes(q) ? 2 : normalize(copy).includes(q) ? 1 : 0
     return {url,title,group,score}
   }).filter(row=>row.score).sort((a,b)=>b.score-a.score)
-  results.querySelector('[role=status]').textContent = hits.length ? '匹配 '+hits.length+' 个章节' : '未找到资料，请更换型号或关键词'
+  results.querySelector('[role=status]').textContent = document.documentElement.lang==='en'
+    ? (hits.length ? hits.length+' matching sections' : 'No results. Try a different model or keyword.')
+    : hits.length ? '匹配 '+hits.length+' 个章节' : '未找到资料，请更换型号或关键词'
   for (const {url,title,group} of hits) {
     const a = document.createElement('a')
     a.href = document.body.dataset.root+url
